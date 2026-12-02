@@ -1,0 +1,46 @@
+{
+  "contract": {
+    "slice": "fact_content_daily_performance month=2026-03",
+    "feature_window": [
+      "2026-03-01",
+      "2026-03-15"
+    ],
+    "decision_date": "2026-03-16",
+    "outcome_window": [
+      "2026-03-16",
+      "2026-03-30"
+    ],
+    "label": "imp_out < 0.8 * imp_feat",
+    "min_feature_impressions": 50
+  },
+  "split": {
+    "method": "GroupShuffleSplit by client_hash_id, test_size=0.2, random_state=42",
+    "test_clients": 8,
+    "test_items": 22530
+  },
+  "base_rate": 0.40150909897913895,
+  "baseline_rule": {
+    "precision_at_50": 0.28,
+    "precision_at_100": 0.3,
+    "average_precision": 0.4475059567526502,
+    "roc_auc": 0.5758594229447789,
+    "rule": {
+      "settling_age_days": [
+        90,
+        180
+      ],
+      "young_age_days": [
+        30,
+        90
+      ],
+      "high_volume_impressions": 1500,
+      "tie_break": "imp_feat descending"
+    }
+  },
+  "ml04_logistic_regression": {
+    "precision_at_50": 0.54,
+    "precision_at_100": 0.57,
+    "average_precision": 0.4709606034884779,
+    "roc_auc": 0.5830684894562765
+  }
+}
